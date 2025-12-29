@@ -64,14 +64,11 @@ router.get('/', async (req, res) => {
 // @access  Private (Admin)
 router.post('/', auth, upload.single('image'), async (req, res) => {
     try {
-        const { name, description, price, category } = req.body;
+        const { name, description, price, category, discountType, discountValue } = req.body;
 
         let image = req.body.image; // Keep if URL provided
         if (req.file) {
-            // Construct URL for uploaded file
-            const protocol = req.protocol;
-            const host = req.get('host');
-            image = `${protocol}://${host}/uploads/${req.file.filename}`;
+            image = req.file.path;
         }
 
         const newProduct = new Product({
@@ -79,6 +76,8 @@ router.post('/', auth, upload.single('image'), async (req, res) => {
             description,
             price,
             category,
+            discountType: discountType || 'none',
+            discountValue: discountValue || 0,
             image
         });
 
@@ -136,27 +135,50 @@ router.get('/:id', async (req, res) => {
 // @access  Private (Admin)
 router.put('/:id', auth, upload.single('image'), async (req, res) => {
     try {
-        const { name, description, price, category, inStock } = req.body;
-        let updateData = { name, description, price, category };
+        const { name, description, price, category, inStock, discountType, discountValue, isActive } = req.body;
 
-        if (inStock !== undefined) updateData.inStock = inStock;
+        const product = await Product.findById(req.params.id);
+        if (!product) return res.status(404).json({ message: 'Product not found' });
+
+        // Update fields
+        if (name) product.name = name;
+        if (description) product.description = description;
+        if (price !== undefined) product.price = price;
+        if (category) product.category = category;
+        if (inStock !== undefined) product.inStock = inStock;
+        if (isActive !== undefined) product.isActive = isActive;
+        if (discountType) product.discountType = discountType;
+        if (discountValue !== undefined) product.discountValue = discountValue;
 
         if (req.file) {
-            const protocol = req.protocol;
-            const host = req.get('host');
-            updateData.image = `${protocol}://${host}/uploads/${req.file.filename}`;
+            product.image = req.file.path;
         } else if (req.body.image) {
-            updateData.image = req.body.image;
+            product.image = req.body.image;
         }
 
-        const product = await Product.findByIdAndUpdate(
-            req.params.id,
-            updateData,
-            { new: true }
-        );
+        // Save triggers the pre-save hook for finalPrice calculation and history
+        await product.save();
+
+
 
         if (!product) return res.status(404).json({ message: 'Product not found' });
         res.json(product);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// @route   DELETE /api/products/:id
+// @desc    Delete a product
+// @access  Private (Admin)
+router.delete('/:id', auth, async (req, res) => {
+    try {
+        const product = await Product.findById(req.params.id);
+        if (!product) return res.status(404).json({ message: 'Product not found' });
+
+        await Product.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Product removed' });
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: 'Server Error' });

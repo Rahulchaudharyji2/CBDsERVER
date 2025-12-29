@@ -1,0 +1,4 @@
+2025/12/28-14:23:37.332 3430 Creating DB C:\Users\soura\OneDrive\Desktop\recom\CBD\server\.wwebjs_auth\session\Default\shared_proto_db since it was missing.
+2025/12/28-14:23:37.338 3430 Reusing MANIFEST C:\Users\soura\OneDrive\Desktop\recom\CBD\server\.wwebjs_auth\session\Default\shared_proto_db/MANIFEST-000001
+2025/12/28-14:23:37.338 3430 Recovering log #3
+2025/12/28-14:23:37.339 3430 Reusing old log C:\Users\soura\OneDrive\Desktop\recom\CBD\server\.wwebjs_auth\session\Default\shared_proto_db/000003.log 

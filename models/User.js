@@ -3,9 +3,27 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
   phone: {
     type: String,
-    required: true,
+    required: false, // Changed from true to false for Google Login users
     unique: true,
+    sparse: true, // Allow multiple nulls if user doesn't have phone
     trim: true
+  },
+  pin: {
+    type: String,
+    // required: true // Open for migration
+  },
+  email: {
+    type: String,
+    required: false,
+    unique: true,
+    sparse: true, // Allow multiple nulls/unique check only if exists
+    trim: true,
+    lowercase: true
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true
   },
   role: {
     type: String,
@@ -21,6 +39,9 @@ const userSchema = new mongoose.Schema({
   },
   otpExpires: {
     type: Date
+  },
+  verificationId: {
+    type: String
   },
   createdAt: {
     type: Date,

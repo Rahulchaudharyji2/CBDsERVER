@@ -1,0 +1,4 @@
+{
+  "stack": "TypeError: next is not a function\n    at model.<anonymous> (C:\\Users\\soura\\OneDrive\\Desktop\\recom\\CBD\\server\\models\\Product.js:68:5)\n    at Kareem.execPre (C:\\Users\\soura\\OneDrive\\Desktop\\recom\\CBD\\server\\node_modules\\kareem\\index.js:63:39)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async model.$__save (C:\\Users\\soura\\OneDrive\\Desktop\\recom\\CBD\\server\\node_modules\\mongoose\\lib\\model.js:369:5)\n    at async model.save (C:\\Users\\soura\\OneDrive\\Desktop\\recom\\CBD\\server\\node_modules\\mongoose\\lib\\model.js:609:5)\n    at async runTest (C:\\Users\\soura\\OneDrive\\Desktop\\recom\\CBD\\server\\debug_update.js:30:9)",
+  "message": "next is not a function"
+}
